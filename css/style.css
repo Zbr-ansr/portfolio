@@ -133,8 +133,6 @@ h2{font:var(--hw) calc(clamp(2.2rem,4.6vw,3.6rem)*var(--hs))/1.02 var(--serif);l
 .card ul.nums li::before{display:none}
 .nums b{display:block;font:400 28px/1.1 var(--serif)}
 .nums span{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:4px}
-.aside{padding:14px 18px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:14.5px}
-
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .stats li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
 .stats b{display:block;font:var(--hw) calc(2rem*var(--hs))/1.1 var(--serif)}
@@ -169,7 +167,8 @@ h2{font:var(--hw) calc(clamp(2.2rem,4.6vw,3.6rem)*var(--hs))/1.02 var(--serif);l
   .pill a{padding:8px 10px}
   .hero{min-height:0;padding-top:18px}
   .orbit{margin-top:0;padding-top:28px}
-  .portrait{height:auto;width:min(74vw,300px)}
+  .portrait,.hero.fixed .portrait{height:auto;width:min(82vw,340px);aspect-ratio:896/1200}
+  .hero.fixed{height:auto;padding-bottom:24px}
   .arc{display:none}
   .sec{grid-template-columns:1fr;gap:22px}
   .stats li{padding:14px 12px}
