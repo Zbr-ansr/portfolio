@@ -50,7 +50,6 @@ h1 span,h1 em{display:block}
 /* glass cards */
 .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 .ico svg{width:20px;height:20px}
-.i-lime{background:#dff3a6}.i-sky{background:#cfe6fb}.i-mint{background:#c9f0df}.i-peach{background:#ffd9b8}.i-lilac{background:#ddd3fb}.i-pink{background:#fbd3e0}
 .gcard{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;text-decoration:none;
   background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.26));border:1px solid rgba(255,255,255,.8);
   box-shadow:0 18px 40px rgba(20,20,20,.16),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25);
@@ -67,38 +66,45 @@ h1 span,h1 em{display:block}
 .orbit.is-ring .ring{position:absolute;inset:0;z-index:auto}
 .orbit.is-ring .gcard{position:absolute;left:50%;top:0;width:max-content;max-width:250px;will-change:transform;-webkit-user-drag:none}
 
-.orbit.is-ring.compact .gcard{max-width:160px;padding:8px 10px 8px 8px;gap:7px;border-radius:14px}
+/* phones: title-only pills */
+.orbit.is-ring.compact .gcard{max-width:170px;padding:5px 12px 5px 5px;gap:7px;border-radius:999px}
 .orbit.is-ring.compact .gdesc{display:none}
 .orbit.is-ring.compact .gtxt{min-width:0}
-.orbit.is-ring.compact .ico{width:26px;height:26px;border-radius:8px}
+.orbit.is-ring.compact .ico{width:26px;height:26px;border-radius:50%}
 .orbit.is-ring.compact .ico svg{width:14px;height:14px}
 .orbit.is-ring.compact .gcard b{font-size:11.5px}
 
-/* frosted ring cards: one flat panel per card with a real backdrop blur (slicing cards into strips to curve them
-   left seam lines and cannot carry a blur). The curve is suggested by brighter rims and a soft sheen. */
-.orbit.is-ring .gcard{
-  background:
-    linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,0) 16%,rgba(255,255,255,0) 84%,rgba(255,255,255,.26)),
-    radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),
-    rgba(236,234,229,.24);
-  border:1px solid rgba(255,255,255,.55);
-  box-shadow:0 10px 30px rgba(20,20,20,.12),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(20,20,20,.05);
-  -webkit-backdrop-filter:blur(22px) saturate(1.25) brightness(1.1);backdrop-filter:blur(22px) saturate(1.25) brightness(1.1);
-  transition:background-color .2s,border-color .2s}
+/* soft pastel glass for the ring and the side cards: each card's tint is --tint (r,g,b), set by a t-* class.
+   One flat panel per card with a real backdrop blur (slicing cards into strips to curve them left seam lines). */
+.t-lime{--tint:223,243,166}.t-sky{--tint:207,230,251}.t-mint{--tint:201,240,223}.t-peach{--tint:255,217,184}.t-lilac{--tint:221,211,251}.t-pink{--tint:251,211,224}.t-gold{--tint:255,234,166}
+.orbit.is-ring .gcard,.float{background:rgba(var(--tint,255,255,255),.45);border:1px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 28px rgba(20,20,20,.1);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);transition:border-color .2s,box-shadow .2s}
+.orbit.is-ring .gcard .ico,.float .ico{background:rgba(255,255,255,.75)}
 .orbit.is-ring .gcard.back{box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
-.orbit.is-ring .gcard.hot{background-color:rgba(245,244,240,.5);border-color:rgba(255,255,255,.9)}
+.orbit.is-ring .gcard.hot{border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 16px 34px rgba(20,20,20,.16)}
 
 /* static mode: only when JS is not running */
 .orbit:not(.is-ring) .ring{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:560px;margin-top:-28px;padding-bottom:32px}
 .orbit:not(.is-ring) .gcard{background:var(--card);padding:12px 14px;border-color:var(--line);box-shadow:0 4px 14px rgba(20,20,20,.06);-webkit-backdrop-filter:none;backdrop-filter:none}
 .orbit:not(.is-ring) .gcard{flex-direction:column;align-items:flex-start}
 
-/* side cards and corner notes (wide screens) */
-.float,.note{display:none}
+/* achievements: a row of small pastel cards under the buttons; side cards and corner notes on wide screens */
+.note{display:none}
+.awards{position:relative;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.float{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:999px}
+.float .ico{width:26px;height:26px;border-radius:50%}
+.float .ico svg{width:15px;height:15px}
+.float b{display:block;font:500 12.5px/1.2 var(--sans);white-space:nowrap}
+.float b+span{display:none}
 @media (min-width:1100px){
-  .float{display:flex;flex-direction:column;gap:4px;position:absolute;z-index:3;width:190px;padding:18px;border-radius:22px;background:var(--card);box-shadow:0 18px 44px rgba(20,20,20,.1)}
+  .awards{display:contents}
+  .float{flex-direction:column;align-items:flex-start;gap:4px;position:absolute;z-index:3;width:190px;max-width:none;padding:18px;border-radius:22px}
+  .float .ico{width:40px;height:40px;border-radius:12px}
+  .float .ico svg{width:20px;height:20px}
+  .float b+span{display:block}
   .float .ico{margin-bottom:8px}
-  .float b{font:500 17px/1.2 var(--sans);letter-spacing:-.02em}
+  .float b{font-size:17px;letter-spacing:-.02em}
   .float span:last-child{font-size:13px;color:var(--muted);line-height:1.35}
   .fl-l{left:max(4vw,calc(50% - 600px));top:30%;transform:rotate(-6deg)}
   .fl-r{right:max(4vw,calc(50% - 600px));top:42%;transform:rotate(7deg)}
