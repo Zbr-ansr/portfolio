@@ -8,6 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- link preview (LinkedIn, WhatsApp, X): image must be an absolute URL -->
+<meta property="og:type" content="website"><meta property="og:url" content="https://zbr-ansr.github.io/portfolio/">
+<meta property="og:title" content="Zubair Ansari, mechanical engineer"><meta property="og:description" content="Final-year B.Tech, VIT Vellore. CAD, FEA and CFD: BAJA ATV roll cage, crash and static FEA, sCO2 and nozzle CFD.">
+<meta property="og:image" content="https://zbr-ansr.github.io/portfolio/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -25,21 +31,21 @@
   <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
 </svg>
 
-<header class="top" id="top">
+<!-- menu bar: hidden on the opening screen, slides in on scroll (js/main.js adds "scrolled") -->
+<header class="top">
   <a class="mark" href="#top">Zubair Ansari</a>
   <nav class="pill" aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-  <a class="btn btn-dark btn-sm" href="assets/Zubair_Ansari_CV.pdf" download>Download CV <span aria-hidden="true">&#8595;</span></a>
+  <a class="btn btn-dark btn-sm" href="assets/Zubair_Ansari_CV.pdf" download><span><span class="long">Download </span>CV</span> <span aria-hidden="true">&#8595;</span></a>
 </header>
 
-<main>
+<main id="top">
 <section class="hero" aria-label="Introduction">
   <div class="intro">
     <h1><span>Zubair Ansari</span> <em>mechanical engineer.</em></h1>
-    <p class="lede">Final-year B.Tech at VIT Vellore. CAD, FEA and CFD.</p>
-    <div class="cta"><a class="btn btn-dark" data-mail href="mailto:zzubairansari03@gmail.com">Email me <span aria-hidden="true">&rarr;</span></a><a class="btn btn-light" href="#projects">View projects</a></div>
+    <p class="lede">Final-year B.Tech, VIT Vellore &middot; CAD, FEA, CFD</p>
   </div>
 
-  <!-- achievements and certificates: side cards on wide screens, a row under the buttons on smaller ones -->
+  <!-- achievements and certificates: side cards on wide screens, a row under the title on smaller ones -->
   <div class="awards">
     <div class="float fl-l t-lilac"><span class="ico"><svg aria-hidden="true"><use href="#i-cert"/></svg></span><b>SolidWorks CSWP</b><span>Certified Professional, also CSWA</span></div>
     <div class="float fl-r t-gold"><span class="ico"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><b>1st place, acceleration</b><span>hBAJA 2026, with my roll cage design</span></div>
@@ -51,14 +57,15 @@
   <!-- the revolving ring: js/main.js places each .gcard round the portrait -->
   <div class="orbit" id="orbit">
     <div class="arc" aria-hidden="true"></div>
-    <img class="portrait" id="portrait" src="assets/portrait-cut.webp" width="896" height="1200" alt="Black and white portrait of Zubair Ansari">
+    <img class="portrait" id="portrait" src="assets/portrait-wide.webp" width="1056" height="1200" alt="Black and white portrait of Zubair Ansari">
     <!-- the ring holds projects and experience; achievements live in the side cards -->
     <nav class="ring" id="ring" aria-label="Projects and experience">
-      <a class="gcard t-lime" href="#experience"><span class="ico"><svg><use href="#i-cage"/></svg></span><span class="gtxt"><b>Roll cage design</b><span class="gdesc">SolidWorks, BAJA SAE India rules</span></span></a>
+      <a class="gcard t-lime" href="#experience"><span class="ico"><svg><use href="#i-cage"/></svg></span><span class="gtxt"><b>CAD/FEA Engineer</b><span class="gdesc">Roll cage, BAJA SAE India</span></span></a>
       <a class="gcard t-sky" href="#experience"><span class="ico"><svg><use href="#i-fea"/></svg></span><span class="gtxt"><b>Crash and static FEA</b><span class="gdesc">HyperMesh, OptiStruct, Radioss</span></span></a>
       <a class="gcard t-mint" href="#projects"><span class="ico"><svg><use href="#i-chip"/></svg></span><span class="gtxt"><b>sCO&#8322; CFD</b><span class="gdesc">1000 W chip cooling, ANSYS Fluent</span></span></a>
       <a class="gcard t-peach" href="#projects"><span class="ico"><svg><use href="#i-nozzle"/></svg></span><span class="gtxt"><b>Nozzle CFD</b><span class="gdesc">1 kN turbojet, ANSYS Fluent</span></span></a>
-      <a class="gcard t-pink" href="#experience"><span class="ico"><svg><use href="#i-mill"/></svg></span><span class="gtxt"><b>Internship</b><span class="gdesc">Manufacturing, CNC, NDT</span></span></a>
+      <!-- wide-only: left out of the phone ring, which shows four pills -->
+      <a class="gcard t-pink wide-only" href="#experience"><span class="ico"><svg><use href="#i-mill"/></svg></span><span class="gtxt"><b>Internship</b><span class="gdesc">Manufacturing, CNC, NDT</span></span></a>
     </nav>
   </div>
 </section>
@@ -67,7 +74,8 @@
   <header class="sec-head reveal"><p class="eyebrow">01 / About</p><h2>A bit <em>about me.</em></h2></header>
   <div class="sec-body reveal">
     <p class="big">Final-year Mechanical Engineering student at VIT Vellore. I design and analyse chassis and structural parts for BAJA SAE India ATVs and run CFD in ANSYS Fluent.</p>
-    <p>Internship experience in custom metal manufacturing (CNC, laser cutting). Open to internships &middot; R&amp;D, design, CFD, FEA.</p>
+    <p>Internship experience in manufacturing (CNC, NDT testing).</p>
+    <p>Open to internships &middot; R&amp;D, design, CFD, FEA</p>
     <ul class="stats"><li><b>CSWP</b><span>SolidWorks certified</span></li><li><b>8.75</b><span>CGPA</span></li><li><b>3</b><span>Team Kshatriya podiums</span></li></ul>
   </div>
 </section>
@@ -76,8 +84,8 @@
   <header class="sec-head reveal"><p class="eyebrow">02 / Experience</p><h2>Where I have <em>worked.</em></h2></header>
   <div class="sec-body">
     <article class="card reveal">
-      <p class="when">2024 to present</p>
       <img class="shot" src="assets/kshatriya-rollcage-cad.png" alt="SolidWorks CAD of the Team Kshatriya roll cage" loading="lazy">
+      <p class="when">2024 to present</p>
       <h3>CAD/FEA Engineer</h3>
       <p class="where">Team Kshatriya (HCNG ATV) and Kshatriya Electric (electric ATV)</p>
       <ul>
@@ -124,11 +132,11 @@
       <p>Compared 30&deg;, 20&deg;, 15&deg; and 10&deg; cones and a cubic contour, chose the 30&deg; cone as the shortest, lightest and lowest-loss, and re-sized the exit to raise thrust by 9&nbsp;% to 1056&nbsp;N. Grid-independence study on coarse, medium and fine meshes; checked wall temperature and Inconel 625 wall stresses.</p>
     </article>
     <!-- other projects: compact tiles, so engineering work leads -->
-    <h3 class="group reveal" id="other">Other projects</h3>
+    <h3 class="subhead reveal" id="other">Other projects</h3>
     <div class="minis reveal">
       <a class="mini" href="https://zbr-ansr.github.io/treat-track/" target="_blank" rel="noopener"><img class="thumb" src="assets/app-treat-track.jpg" alt="Treat Track app with sample purchases" loading="lazy"><span><b>Treat Track &#8599;</b><small>Web app: a 28-day budget tracker for small treats.</small></span></a>
       <a class="mini" href="https://zubair-habits.github.io/habit-tracker/" target="_blank" rel="noopener"><img class="thumb" src="assets/app-habit-tracker.jpg" alt="Habit Tracker app with sample habits" loading="lazy"><span><b>Habit Tracker &#8599;</b><small>Web app: add habits and tick them off day by day.</small></span></a>
-      <div class="mini"><span class="thumb idea" aria-hidden="true"><svg><use href="#i-robot"/></svg></span><span><b>Autonomous mobile robot</b><small>In progress: a personal build, modelled in Fusion 360.</small></span></div>
+      <div class="mini"><span class="thumb idea t-lilac" aria-hidden="true"><svg><use href="#i-robot"/></svg><em>In progress</em></span><span><b>Autonomous mobile robot</b><small>A personal build, modelled in Fusion 360.</small></span></div>
     </div>
   </div>
 </section>
@@ -137,7 +145,7 @@
   <header class="sec-head reveal"><p class="eyebrow">04 / Podiums</p><h2>On the <em>podium.</em></h2><p class="sub">Team Kshatriya results</p></header>
   <div class="sec-body">
     <ul class="podium">
-      <li class="reveal"><b>1st</b><span>Acceleration event</span><small>hBAJA 2026 &middot; with my roll cage design</small></li>
+      <li class="reveal gold"><b>1st</b><span>Acceleration event</span><small>hBAJA 2026 &middot; with my roll cage design</small></li>
       <li class="reveal"><b>2nd</b><span>Sled pull</span><small>mBAJA SAE India 2025</small></li>
       <li class="reveal"><b>2nd</b><span>Drag racing</span><small>MegaATV Championship 2025</small></li>
     </ul>
@@ -162,11 +170,16 @@
       <p class="where">Vellore Institute of Technology, Vellore</p>
       <ul>
         <li>CGPA 8.75, no standing arrears.</li>
-        <li>Coursework: CAD &amp; FEA, Thermodynamics, Fluid Dynamics, CFD, Lean Manufacturing, Industrial Robotics, Control Systems, Supply Chain Management.</li>
+        <li>Coursework: CAD &amp; FEA, Computational Fluid Dynamics, Industrial Robotics, Control Systems, Computer Integrated Manufacturing, Lean Manufacturing, Supply Chain Management.</li>
       </ul>
     </article>
-    <article class="card reveal"><p class="when">2021 to 2023</p><h3>Podar Pearl School</h3><p class="where">Doha, Qatar</p><p>12th CGPA 9.12.</p></article>
-    <article class="card reveal"><h3>Paragon Public School</h3><p class="where">Kathmandu, Nepal</p><p>10th CGPA 9.75.</p></article>
+    <article class="card reveal">
+      <p class="when">School</p>
+      <ul class="schools">
+        <li><b>Podar Pearl School</b>, Doha, Qatar<span>Class XII, 2021 to 2023 &middot; CGPA 9.12</span></li>
+        <li><b>Paragon Public School</b>, Kathmandu, Nepal<span>Class X &middot; CGPA 9.75</span></li>
+      </ul>
+    </article>
   </div>
 </section>
 

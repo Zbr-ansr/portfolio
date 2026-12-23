@@ -14,6 +14,7 @@ h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
 em{font-style:italic}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+svg[hidden]{display:none} /* the icon sprite must not take up space at the top of the page */
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- buttons ---------- */
@@ -26,21 +27,24 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 /* ---------- top bar ---------- */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px var(--gut);position:relative;z-index:5}
 .mark{font:500 18px/1 var(--sans);letter-spacing:-.02em;text-decoration:none}
+/* with JS: the bar waits above the page and slides in on scroll, or when a keyboard user tabs into it */
+.js .top{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:12px;padding-bottom:12px;transform:translateY(-110%);transition:transform .35s ease;background:rgba(246,245,241,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.js.scrolled .top,.js .top:focus-within{transform:none}
 .pill{display:flex;gap:2px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.6)}
 .pill a{padding:8px 14px;border-radius:999px;font-size:14px;text-decoration:none;transition:background .2s}
 .pill a:hover{background:rgba(20,20,20,.07)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;display:flex;flex-direction:column;align-items:center;min-height:max(calc(100svh - 82px),680px);padding:clamp(8px,2vh,28px) var(--gut) 0;overflow:hidden}
-.hero.fixed{height:max(calc(100svh - 82px),820px);min-height:0}
-.hero.fixed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--bg));z-index:3;pointer-events:none}
-.hero.fixed .portrait{height:clamp(480px,66svh,660px);-webkit-mask-image:none;mask-image:none}
-.hero.fixed .orbit{margin-top:0;padding-top:clamp(30px,5vh,56px)}
+/* with JS: the opening is exactly one screen tall and the photo takes what the headline leaves */
+.hero.fixed{height:max(100svh,600px);min-height:0;padding-top:30px}
+.hero.fixed::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:74px;background:linear-gradient(transparent,var(--bg) 92%);z-index:3;pointer-events:none}
+.hero.fixed .portrait{height:clamp(330px,calc(100svh - 270px),min(860px,104vw));-webkit-mask-image:none;mask-image:none}
+.hero.fixed .orbit{margin-top:auto;padding-top:10px}
 .intro{text-align:center;position:relative;z-index:4;max-width:900px}
 h1{font:var(--hw) calc(clamp(2.9rem,7.4vw,5.8rem)*var(--hs))/.98 var(--serif);letter-spacing:-.02em}
 h1 span,h1 em{display:block}
 .lede{margin-top:18px;color:var(--muted);font-size:clamp(15px,1.5vw,18px)}
-.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
 
 .orbit{position:relative;margin-top:auto;padding-top:clamp(40px,7vh,80px);width:100%;display:flex;flex-direction:column;align-items:center}
 .portrait{position:relative;z-index:2;height:clamp(340px,52svh,580px);width:auto;pointer-events:none;user-select:none;
@@ -68,7 +72,7 @@ h1 span,h1 em{display:block}
 
 /* phones: title-only pills */
 .orbit.is-ring.compact .gcard{max-width:170px;padding:5px 12px 5px 5px;gap:7px;border-radius:999px}
-.orbit.is-ring.compact .gdesc{display:none}
+.orbit.is-ring.compact .gdesc,.orbit.is-ring.compact .wide-only{display:none}
 .orbit.is-ring.compact .gtxt{min-width:0}
 .orbit.is-ring.compact .ico{width:26px;height:26px;border-radius:50%}
 .orbit.is-ring.compact .ico svg{width:14px;height:14px}
@@ -81,6 +85,8 @@ h1 span,h1 em{display:block}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 28px rgba(20,20,20,.1);
   -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);transition:border-color .2s,box-shadow .2s}
 .orbit.is-ring .gcard .ico,.float .ico{background:rgba(255,255,255,.75)}
+/* phone pills pass over the black shirt, so they need a more solid tint to stay readable */
+.orbit.is-ring.compact .gcard{background:rgba(var(--tint,255,255,255),.86)}
 .orbit.is-ring .gcard.back{box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
 .orbit.is-ring .gcard.hot{border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 16px 34px rgba(20,20,20,.16)}
 
@@ -89,7 +95,7 @@ h1 span,h1 em{display:block}
 .orbit:not(.is-ring) .gcard{background:var(--card);padding:12px 14px;border-color:var(--line);box-shadow:0 4px 14px rgba(20,20,20,.06);-webkit-backdrop-filter:none;backdrop-filter:none}
 .orbit:not(.is-ring) .gcard{flex-direction:column;align-items:flex-start}
 
-/* achievements: a row of small pastel cards under the buttons; side cards and corner notes on wide screens */
+/* achievements: a row of small pastel cards under the title; side cards and corner notes on wide screens */
 .note{display:none}
 .awards{position:relative;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
 .float{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:999px}
@@ -99,16 +105,22 @@ h1 span,h1 em{display:block}
 .float b+span{display:none}
 @media (min-width:1100px){
   .awards{display:contents}
-  .float{flex-direction:column;align-items:flex-start;gap:4px;position:absolute;z-index:3;width:190px;max-width:none;padding:18px;border-radius:22px}
-  .float .ico{width:40px;height:40px;border-radius:12px}
+  .float{flex-direction:column;align-items:flex-start;gap:4px;position:absolute;z-index:3;width:172px;padding:14px;border-radius:22px}
+  .float .ico{width:34px;height:34px;border-radius:11px}
   .float .ico svg{width:20px;height:20px}
   .float b+span{display:block}
-  .float .ico{margin-bottom:8px}
-  .float b{font-size:17px;letter-spacing:-.02em}
+  .float .ico{margin-bottom:4px}
+  .float b{font-size:15.5px;letter-spacing:-.02em;white-space:normal}
   .float span:last-child{font-size:13px;color:var(--muted);line-height:1.35}
-  .fl-l{left:max(4vw,calc(50% - 600px));top:30%;transform:rotate(-6deg)}
-  .fl-r{right:max(4vw,calc(50% - 600px));top:42%;transform:rotate(7deg)}
-  .note{display:block;position:absolute;bottom:44px;z-index:3;max-width:190px;font-size:14px;line-height:1.4;color:var(--muted)}
+  h1 span{font-size:84px}
+  h1 em{font-size:60px;line-height:1.05}
+  .lede{margin-top:10px;font-size:16px}
+  .hero.fixed .portrait{height:clamp(360px,calc(100svh - 225px),660px)}
+  /* beside the headline, just above the ring's path; on tall screens they move down with the ring */
+  .fl-l,.fl-r{--drop:calc(max(0px,100svh - 885px)*.8)}
+  .fl-l{left:calc(50% - 490px);top:calc(94px + var(--drop));transform:rotate(-6deg)}
+  .fl-r{right:calc(50% - 490px);top:calc(102px + var(--drop));transform:rotate(7deg)}
+  .note{display:block;position:absolute;bottom:34px;z-index:3;max-width:190px;font-size:14px;line-height:1.4;color:var(--muted)}
   .note i{display:block;width:22px;height:1px;background:var(--muted);margin-bottom:12px}
   .note b{display:block;font-weight:500;color:var(--ink)}
   .n-l{left:var(--gut)}
@@ -136,7 +148,9 @@ h2{font:var(--hw) calc(clamp(2.2rem,4.6vw,3.6rem)*var(--hs))/1.02 var(--serif);l
 .mini{display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-decoration:none;transition:transform .2s}
 a.mini:hover{transform:translateY(-2px)}
 .mini .thumb{display:grid;place-items:center;width:100%;aspect-ratio:4/3;border-radius:12px;object-fit:cover;object-position:top;background:#101014;color:var(--muted)}
-.mini .thumb.idea{background:var(--bg);border:1px dashed var(--line)}
+.mini .thumb.idea{position:relative;background:rgba(var(--tint),.55);border:1px solid rgba(255,255,255,.85);color:var(--ink)}
+.thumb.idea svg{width:44px;height:44px;stroke-width:1.3}
+.thumb.idea em{position:absolute;left:8px;top:8px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.85);font:500 11px/1 var(--sans);font-style:normal}
 .mini b{display:block;font-weight:500}
 .mini small{display:block;font-size:13px;line-height:1.4;color:var(--muted);margin-top:2px}
 /* key numbers inside a card */
@@ -157,6 +171,12 @@ a.mini:hover{transform:translateY(-2px)}
 .podium small{font-size:13px;color:var(--muted)}
 
 .group{font:500 14px/1 var(--sans);color:var(--muted);margin-bottom:10px}
+#skills .sec-body{gap:28px}
+/* small-caps subheading inside a section, e.g. "Other projects" */
+.subhead{margin-top:24px;font:500 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.podium li.gold{background:rgba(255,234,166,.45);border-color:rgba(232,200,110,.6)}
+.card ul.schools{gap:12px}
+.schools span{display:block;font-size:14px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips li{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
 
@@ -174,15 +194,18 @@ a.mini:hover{transform:translateY(-2px)}
 
 /* ---------- narrow screens ---------- */
 @media (max-width:759.98px){
-  .top{flex-wrap:wrap;padding-top:16px;padding-bottom:10px}
-  .pill{order:3;width:100%;justify-content:space-between}
-  .pill a{padding:8px 10px}
+  .top,.js .top{gap:6px;padding:8px 12px}
+  .top .btn{flex:none;padding:10px 12px;font-size:13px;gap:5px}
+  .mark,.top .long{display:none}
+  .pill{flex:1;min-width:0;justify-content:space-between;gap:0;padding:4px}
+  .pill a{padding:8px clamp(4px,1.7vw,8px);font-size:clamp(12px,3.4vw,13.5px)}
   .hero{min-height:0;padding-top:18px}
   .orbit{margin-top:0;padding-top:28px}
-  .portrait,.hero.fixed .portrait{height:auto;width:min(82vw,340px);aspect-ratio:896/1200}
-  .hero.fixed{height:auto;padding-bottom:24px}
+  .portrait,.hero.fixed .portrait{height:auto;width:min(91vw,377px);aspect-ratio:1056/1200}
+  .hero.fixed{height:auto;padding-top:26px}
+  .hero.fixed .orbit{padding-top:36px} /* room for a pill at the top of the oval */
   .arc{display:none}
-  .sec{grid-template-columns:1fr;gap:22px}
+  .sec{grid-template-columns:1fr;gap:22px;scroll-margin-top:24px}
   .stats li{padding:14px 12px}
   .podium{grid-template-columns:1fr}
   .podium li{flex-direction:row;align-items:baseline;gap:14px;flex-wrap:wrap}
@@ -190,6 +213,8 @@ a.mini:hover{transform:translateY(-2px)}
   .minis{grid-template-columns:1fr}
   .mini{flex-direction:row;align-items:center}
   .mini .thumb{width:88px;flex:none}
+  .thumb.idea svg{width:28px;height:28px;margin-top:16px}
+  .thumb.idea em{left:4px;top:4px;padding:3px 6px;font-size:10px}
 }
 
 @media (prefers-reduced-motion:reduce){
