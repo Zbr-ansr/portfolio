@@ -125,7 +125,15 @@ h2{font:var(--hw) calc(clamp(2.2rem,4.6vw,3.6rem)*var(--hs))/1.02 var(--serif);l
 .card li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--ink)}
 .card h3+p:not(.where),.card .where+p{margin-top:10px}
 .card-empty{border-style:dashed;background:transparent;color:var(--muted)}
-.shot{border-radius:14px;margin-bottom:18px;width:100%}
+.shot{display:block;border-radius:14px;margin-bottom:18px;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.shot.app{background:#101014;border-color:#101014}
+/* key numbers inside a card */
+.card ul.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.card ul.nums li{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.card ul.nums li::before{display:none}
+.nums b{display:block;font:400 28px/1.1 var(--serif)}
+.nums span{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:4px}
+.aside{padding:14px 18px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:14.5px}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .stats li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
